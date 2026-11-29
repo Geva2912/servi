@@ -691,25 +691,25 @@
         <button type="button" class="review-arrow" data-dir="-1" aria-label="הקודם">←</button>
       </div>
 
-      <div class="order-1 lg:order-none lg:col-start-2 lg:row-start-2 lg:mt-6 flex flex-col justify-center hairline2 bg-card2 rounded-3xl p-7 md:p-9 shadow-card" data-reveal data-reveal-delay="2">
-        <form id="contactForm" class="flex flex-col gap-5">
+      <div id="leadCard" class="order-1 lg:order-none lg:col-start-2 lg:row-start-2 lg:mt-6 lg:self-center scroll-mt-28 flex flex-col hairline2 bg-card2 rounded-3xl p-5 md:p-6 shadow-card" data-reveal data-reveal-delay="2">
+        <form id="contactForm" class="flex flex-col gap-3.5">
           <div>
-            <label class="block text-sm text-secondary mb-2" for="fullName">שם מלא *</label>
+            <label class="block text-sm text-secondary mb-1" for="fullName">שם מלא *</label>
             <input required id="fullName" name="fullName" type="text" maxlength="80" autocomplete="name"
-              class="w-full rounded-xl bg-white hairline px-4 py-3 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
+              class="w-full rounded-xl bg-white hairline px-4 py-2.5 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-sm text-secondary mb-2" for="phone">טלפון *</label>
+              <label class="block text-sm text-secondary mb-1" for="phone">טלפון *</label>
               <input required id="phone" name="phone" type="tel" placeholder="050-1234567" dir="ltr" maxlength="20" autocomplete="tel"
                 pattern="^[0-9+\-\s]{7,20}$" title="מספר טלפון תקין, ספרות בלבד (אפשר +, -, רווחים)"
-                class="w-full rounded-xl bg-white hairline px-4 py-3 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
+                class="w-full rounded-xl bg-white hairline px-4 py-2.5 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
             </div>
             <div>
-              <label class="block text-sm text-secondary mb-2" for="email">אימייל *</label>
+              <label class="block text-sm text-secondary mb-1" for="email">אימייל *</label>
               <input required id="email" name="email" type="email" placeholder="you@company.com" dir="ltr" maxlength="120" autocomplete="email"
-                class="w-full rounded-xl bg-white hairline px-4 py-3 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
+                class="w-full rounded-xl bg-white hairline px-4 py-2.5 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
             </div>
           </div>
 
@@ -724,7 +724,7 @@
             <input type="text" name="url" id="url" tabindex="-1" autocomplete="off">
           </div>
 
-          <button type="submit" id="submitBtn" class="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-grad-royal text-white font-medium text-base px-7 py-3.5 shadow-glow disabled:opacity-60 disabled:cursor-not-allowed">
+          <button type="submit" id="submitBtn" class="mt-1 w-full inline-flex items-center justify-center gap-2 rounded-full bg-grad-royal text-white font-medium text-base px-7 py-3 shadow-glow disabled:opacity-60 disabled:cursor-not-allowed">
             <span id="submitBtnText">קבעו שיחת איפיון עכשיו</span>
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
           </button>
@@ -1387,5 +1387,30 @@
   .topbar { background: linear-gradient(90deg, #115E59, #0F766E 55%, #115E59) !important; }
   .text-gradient { color: #0D9488 !important; }
 </style>
+<script>
+  // Every "book a call" button jumps straight to the lead form, centred under the sticky header,
+  // and drops the cursor into the name field so the visitor can start typing right away.
+  (function () {
+    var card = document.getElementById('leadCard');
+    var nameInput = document.getElementById('fullName');
+    if (!card || !nameInput) return;
+    function goToForm() {
+      var bars = 0;
+      document.querySelectorAll('header, .topbar, [class*="topbar"]').forEach(function (el) {
+        if (getComputedStyle(el).position === 'fixed' || getComputedStyle(el).position === 'sticky') bars = Math.max(bars, el.getBoundingClientRect().bottom);
+      });
+      var y = card.getBoundingClientRect().top + window.pageYOffset - Math.max(bars, 120) - 44;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 700);
+    }
+    document.querySelectorAll('a[href="#contact"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (history.replaceState) history.replaceState(null, '', '#contact');
+        setTimeout(goToForm, 60);
+      });
+    });
+  })();
+</script>
 </body>
 </html>

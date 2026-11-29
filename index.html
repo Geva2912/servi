@@ -713,17 +713,8 @@
             </div>
           </div>
 
-          <div>
-            <label class="block text-sm text-secondary mb-2" for="company">שם העסק</label>
-            <input id="company" name="company" type="text" maxlength="100" autocomplete="organization"
-              class="w-full rounded-xl bg-white hairline px-4 py-3 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors">
-          </div>
-
-          <div>
-            <label class="block text-sm text-secondary mb-2" for="message">ספרו לנו בקצרה על האתגר המרכזי שלכם</label>
-            <textarea id="message" name="message" rows="3" maxlength="1000" placeholder="כתבו לנו כמה מילים, ואנחנו נחזור אליכם עם פתרון!"
-              class="w-full rounded-xl bg-white hairline px-4 py-3 text-primary placeholder:text-muted focus:border-royal/60 outline-none transition-colors resize-none"></textarea>
-          </div>
+          <!-- filled automatically by the "try it yourself" demo, so the demo details still reach the email -->
+          <input type="hidden" id="message" name="message" value="">
 
           <!-- honeypot field – invisible to people, but a plain "display:none" field is a known bot
                tell, so this is pushed off-screen instead of hidden, and paired with a name a script
@@ -1066,7 +1057,6 @@
       fullName: form.fullName.value.trim().slice(0, 80),
       phone: form.phone.value.trim().slice(0, 20),
       email: form.email.value.trim().slice(0, 120),
-      company: form.company.value.trim().slice(0, 100),
       message: form.message.value.trim().slice(0, 1000)
     };
 
@@ -1077,8 +1067,7 @@
         'שם מלא: ' + data.fullName + '\n' +
         'טלפון: ' + data.phone + '\n' +
         'אימייל: ' + data.email + '\n' +
-        'שם העסק: ' + data.company + '\n' +
-        'הודעה: ' + data.message
+        'פרטי הדמו: ' + (data.message || '-')
       );
       window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
       showSuccess();
@@ -1092,7 +1081,7 @@
     // in the EmailJS template itself (see setup notes above), not controlled from the client.
     // reply_to is included so the business can hit "reply" and write straight back to the lead.
     // The EmailJS template only defines {{name}}, {{email}} and {{message}} as variables —
-    // so phone / company are folded into a clearly-labeled message body
+    // so the phone (and demo details, if any) are folded into a clearly-labeled message body
     // instead of being dropped, while reply_to still lets you hit "reply" straight to the lead.
     const templateParams = {
       reply_to: data.email,
@@ -1100,8 +1089,7 @@
       email: data.email,
       message:
         'טלפון: ' + data.phone + '\n' +
-        'שם העסק: ' + (data.company || '-') + '\n' +
-        'הודעה:\n' + (data.message || '-')
+        (data.message ? 'פרטי הדמו מהאתר:\n' + data.message : 'השאיר פרטים בטופס')
     };
 
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)

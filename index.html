@@ -57,7 +57,7 @@
      For a stricter CSP, migrate Tailwind to a compiled build and move scripts to external
      files with a nonce — frame-ancestors / X-Frame-Options also require a real HTTP header
      from your hosting server to take effect; this meta tag cannot enforce them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; media-src 'self'; connect-src 'self' https://api.emailjs.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests;">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -349,6 +349,21 @@
   .lead-sub { margin-top: 1.75rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.4; color: #0F172A; font-weight: 500; max-width: 38rem; margin-inline: auto; }
   .lead-body { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.7; color: #475569; max-width: 34rem; margin-inline: auto; }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1146714357963041');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1146714357963041&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 
 <body class="bg-ink text-primary font-body antialiased selection:bg-royal">
@@ -1131,6 +1146,7 @@
 
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
       .then(function () {
+        if (window.fbq) fbq('track', 'Lead');
         showSuccess();
       })
       .catch(function (err) {

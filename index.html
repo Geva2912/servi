@@ -1146,7 +1146,7 @@ fbq('track', 'PageView');
 
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
       .then(function () {
-        if (window.fbq) fbq('track', 'Lead');
+        if (window.fbq) { fbq('track', 'Lead'); fbq('track', 'CompleteRegistration'); }
         showSuccess();
       })
       .catch(function (err) {

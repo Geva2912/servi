@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>עובד דיגיטלי לעסק שלכם | Servi</title>
-<meta name="description" content="אנחנו בונים לעסק שלכם עובד דיגיטלי שעונה ללקוחות, קובע פגישות ושולח הצעות מחיר.">
+<title>מערכת AI אישית לעסק שלכם | Servi</title>
+<meta name="description" content="אנחנו בונים מערכת AI מותאמת במיוחד לעסק שלכם, שעונה ללקוחות, קובעת פגישות ושולחת הצעות מחיר.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; media-src 'self'; connect-src 'self' https://api.emailjs.com https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -71,8 +71,8 @@ fbq('track', 'PageView');
   <main class="grid">
     <div>
       <p class="for">לבעלי עסקים</p>
-      <h1>עובד דיגיטלי לעסק שלכם</h1>
-      <p class="lead">הוא עונה ללקוחות, קובע פגישות ושולח הצעות מחיר. גם כשאתם באמצע עבודה, וגם בלילה.</p>
+      <h1>מערכת AI אישית לעסק שלכם</h1>
+      <p class="lead">היא עונה ללקוחות, קובעת פגישות ושולחת הצעות מחיר. גם כשאתם באמצע עבודה, וגם בלילה.</p>
       <ul>
         <li>שואלים "כמה זה עולה?" והלקוח מקבל תשובה</li>
         <li>שואלים "מתי אתם פנויים?" והפגישה נכנסת ליומן</li>
@@ -89,7 +89,6 @@ fbq('track', 'PageView');
             <label><input type="radio" name="who" value="בעל/ת עסק, בינתיים רק בודק/ת" data-ok="1">כן, בינתיים רק בודק/ת</label>
             <label><input type="radio" name="who" value="אין עסק">עוד אין לי עסק</label>
           </div></fieldset>
-          <div class="f"><label for="biz">מה העסק עושה?</label><input id="biz" name="biz" maxlength="80" required placeholder="למשל: מזגנים, קליניקה, שיפוצים"></div>
           <div class="f"><label for="nm">שם מלא</label><input id="nm" name="nm" maxlength="80" autocomplete="name" required></div>
           <div class="f"><label for="ph">טלפון</label><input id="ph" name="ph" type="tel" maxlength="20" autocomplete="tel" pattern="[0-9+\-\s]{9,20}" title="מספר טלפון תקין" required></div>
           <div class="hp" aria-hidden="true"><label for="url">השאירו ריק</label><input id="url" name="url" tabindex="-1" autocomplete="off"></div>
@@ -117,7 +116,7 @@ fbq('track', 'PageView');
     e.hidden=true;b.disabled=true;b.textContent='שולח...';
     if(!ready){fail();return}
     emailjs.send('service_8uec7sf','template_cnpfbkh',{name:f.nm.value.trim(),email:'servichatbot@gmail.com',reply_to:'servichatbot@gmail.com',
-      message:'מודעת פייסבוק/אינסטגרם\nטלפון: '+f.ph.value.trim()+'\nמי: '+who.value+'\nתחום: '+f.biz.value.trim()
+      message:'מודעת פייסבוק/אינסטגרם\nטלפון: '+f.ph.value.trim()+'\nמי: '+who.value
     }).then(function(){
       // Meta learns only from people who actually have a business
       if(window.fbq&&who.dataset.ok){fbq('track','Lead');fbq('track','CompleteRegistration')}

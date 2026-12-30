@@ -20,22 +20,30 @@ body{margin:0;font-family:Heebo,Arial,sans-serif;color:var(--ink);background:#F4
 .wrap{max-width:1040px;margin:0 auto;padding:20px 18px 48px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
 .brand img{width:34px;height:34px}
-.grid{display:grid;gap:26px;margin-top:22px}
+.grid{display:grid;gap:18px;margin-top:14px}
 .for{color:var(--teal);font-weight:700;font-size:17px;margin:0}
-h1{font-size:clamp(32px,7.4vw,54px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 12px;font-weight:800}
+h1{font-size:clamp(29px,7.4vw,54px);line-height:1.1;letter-spacing:-.01em;margin:4px 0 8px;font-weight:800}
 .lead{font-size:18px;color:var(--soft);margin:0;max-width:34em}
-ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 li{display:flex;gap:10px;font-size:17px}
 li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--teal)}
-.card{background:#fff;border-radius:18px;padding:24px 20px;border:1px solid var(--line)}
+.card{background:#fff;border-radius:18px;padding:20px 18px;scroll-margin-top:12px;border:1px solid var(--line)}
 h2{font-size:25px;line-height:1.2;margin:0 0 4px}
-.sub{margin:0 0 18px;color:var(--soft)}
-label,legend{display:block;font-weight:500;margin:0 0 6px;padding:0}
-fieldset{border:0;margin:0 0 16px;padding:0}
-.opts{display:grid;gap:8px}
-.opts label{display:flex;align-items:center;gap:10px;margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:400;cursor:pointer}
-.opts label:has(input:checked){border-color:var(--teal);background:#E6F4F3}
-.opts input{accent-color:var(--teal);width:18px;height:18px;margin:0}
+.sub{margin:0 0 14px;color:var(--soft)}
+label{display:block;font-weight:500;margin:0 0 6px;padding:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;font-size:17px;font-weight:500;line-height:1.3;color:var(--ink);background:#fff;border:1px solid rgba(15,23,42,.24);padding:15px 16px}
+.opt::after{content:"";flex:none;width:9px;height:9px;border:solid var(--teal);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.opt:hover,.opt:active{background:#E6F4F3;border-color:var(--teal)}
+.opt.main{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.opt.main::after{border-color:#fff}
+.opt.main:hover,.opt.main:active{background:var(--deep)}
+.q{font-weight:700;margin:0 0 10px}
+.back{width:auto;background:none;color:var(--soft);font-size:15px;font-weight:500;padding:10px 0;margin:-8px 0 2px;text-decoration:underline}
+.back:hover{background:none;color:var(--ink)}
+h2:focus{outline:none}
+.bad{color:#B91C1C;font-size:15px;margin:6px 0 0}
+.f input[aria-invalid=true]{border-color:#B91C1C}
 .f{margin-bottom:14px}
 .f input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .f input[type=tel]{direction:ltr;text-align:right}
@@ -47,7 +55,7 @@ button:hover{background:var(--deep)}button:disabled{opacity:.6}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 [hidden]{display:none!important}
 footer{margin-top:34px;font-size:14px;color:var(--soft)}footer a{color:inherit}
-@media(min-width:860px){.wrap{padding:30px 28px 60px}.grid{grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;margin-top:44px}.card{padding:32px}}
+@media(min-width:860px){.wrap{padding:30px 28px 60px}.grid{grid-template:"intro card" auto "list card" 1fr/1.05fr .95fr;gap:20px 54px;margin-top:70px}.intro{grid-area:intro}.list{grid-area:list}.card{grid-area:card;align-self:start;padding:32px}h1{margin:6px 0 12px}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -77,35 +85,43 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <div class="wrap">
   <div class="brand"><img src="../assets/logo-mark.png" alt="" width="34" height="34">Servi</div>
   <main class="grid">
-    <div>
+    <div class="intro">
       <p class="for">לבעלי עסקים</p>
       <h1>מערכת AI אישית לעסק שלכם</h1>
       <p class="lead">נבנית סביב התהליכים שלכם, ועושה את העבודה החוזרת במקומכם.</p>
+    </div>
+    <div class="card">
+      <div id="ask">
+        <h2 id="t" tabindex="-1">20 דקות איתנו, בחינם</h2>
+        <p class="sub" id="st">נראה לכם איך זה ייראה אצלכם. בלי התחייבות.</p>
+        <form id="f" novalidate>
+          <div id="s1">
+            <p id="q" class="q">יש לכם עסק?</p>
+            <div class="opts" role="group" aria-labelledby="q">
+              <button type="button" class="opt main" data-who="בעל/ת עסק, רוצה להתקדם" data-ok="1">כן, ואני רוצה להתקדם לעבודה חכמה יותר</button>
+              <button type="button" class="opt" data-who="בעל/ת עסק, בינתיים רק בודק/ת" data-ok="1">כן, בינתיים רק בודק/ת</button>
+              <button type="button" class="opt" data-who="אין עסק">עוד אין לי עסק</button>
+            </div>
+          </div>
+          <div id="s2" hidden>
+            <div class="f"><label for="nm">שם מלא</label><input id="nm" name="nm" maxlength="80" autocomplete="name" aria-describedby="nmE"><p id="nmE" class="bad" hidden>חסר שם</p></div>
+            <div class="f"><label for="ph">טלפון</label><input id="ph" name="ph" type="tel" maxlength="20" autocomplete="tel" aria-describedby="phE"><p id="phE" class="bad" hidden>צריך מספר טלפון מלא, למשל 050-1234567</p></div>
+            <div class="hp" aria-hidden="true"><label for="url">השאירו ריק</label><input id="url" name="url" tabindex="-1" autocomplete="off"></div>
+            <button id="b" type="submit">קבעו שיחה בחינם</button>
+            <p id="e" class="err" role="alert" hidden></p>
+            <p class="note">נחזור אליכם תוך יום עסקים</p>
+            <button type="button" id="back" class="back">חזרה לשאלה הקודמת</button>
+          </div>
+        </form>
+      </div>
+      <div id="ok" hidden><h2>קיבלנו, תודה</h2><p class="sub">נתקשר אליכם תוך יום עסקים כדי לקבוע את השיחה.</p></div>
+    </div>
+    <div class="list">
       <ul>
         <li>חוסכת שעות עבודה בכל שבוע</li>
         <li>מתחברת לכלים שאתם כבר עובדים איתם: וואטסאפ, מייל, יומן ואקסל</li>
         <li>פועלת ברקע, בלי שמישהו צריך להפעיל אותה</li>
       </ul>
-    </div>
-    <div class="card">
-      <div id="ask">
-        <h2>20 דקות איתנו, בחינם</h2>
-        <p class="sub">נראה לכם איך זה ייראה אצלכם. בלי התחייבות.</p>
-        <form id="f">
-          <fieldset><legend>יש לכם עסק?</legend><div class="opts">
-            <label><input type="radio" name="who" value="בעל/ת עסק, רוצה להתקדם" data-ok="1" required>כן, ואני רוצה להתקדם לעבודה חכמה יותר</label>
-            <label><input type="radio" name="who" value="בעל/ת עסק, בינתיים רק בודק/ת" data-ok="1">כן, בינתיים רק בודק/ת</label>
-            <label><input type="radio" name="who" value="אין עסק">עוד אין לי עסק</label>
-          </div></fieldset>
-          <div class="f"><label for="nm">שם מלא</label><input id="nm" name="nm" maxlength="80" autocomplete="name" required></div>
-          <div class="f"><label for="ph">טלפון</label><input id="ph" name="ph" type="tel" maxlength="20" autocomplete="tel" pattern="[0-9+\-\s]{9,20}" title="מספר טלפון תקין" required></div>
-          <div class="hp" aria-hidden="true"><label for="url">השאירו ריק</label><input id="url" name="url" tabindex="-1" autocomplete="off"></div>
-          <button id="b" type="submit">קבעו שיחה בחינם</button>
-          <p id="e" class="err" role="alert" hidden></p>
-          <p class="note">נחזור אליכם תוך יום עסקים</p>
-        </form>
-      </div>
-      <div id="ok" hidden><h2>קיבלנו, תודה</h2><p class="sub">נתקשר אליכם תוך יום עסקים כדי לקבוע את השיחה.</p></div>
     </div>
   </main>
   <footer><a href="../privacy/">מדיניות פרטיות</a></footer>
@@ -118,18 +134,36 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   function done(){document.getElementById('ask').hidden=true;document.getElementById('ok').hidden=false}
   function fail(){b.disabled=false;b.textContent='קבעו שיחה בחינם';e.textContent='השליחה לא הצליחה. נסו שוב, או כתבו לנו בוואטסאפ: 058-655-5442';e.hidden=false}
   function track(n){if(window.clarity)clarity('event',n)}
-  f.addEventListener('focusin',function(){track('form_start')},{once:true});
+  var s1=document.getElementById('s1'),s2=document.getElementById('s2'),t=document.getElementById('t'),st=document.getElementById('st'),card=document.querySelector('.card'),who=null,T=t.textContent,S=st.textContent;
+  function step(n){
+    s1.hidden=n!==1;s2.hidden=n!==2;
+    t.textContent=n===2?'איך נחזור אליכם?':T;st.textContent=n===2?'שם וטלפון, וזהו.':S;
+    t.focus({preventScroll:true});
+    if(card.getBoundingClientRect().top<0)card.scrollIntoView();
+  }
+  s1.addEventListener('click',function(ev){
+    var o=ev.target.closest('.opt');if(!o)return;
+    who=o.dataset;track('form_start');step(2);
+  });
+  document.getElementById('back').addEventListener('click',function(){step(1)});
+  function check(el,ok){document.getElementById(el.id+'E').hidden=ok;el.setAttribute('aria-invalid',!ok);return ok}
+  function nameOk(){return check(f.nm,f.nm.value.trim().length>1)}
+  function phoneOk(){var d=f.ph.value.replace(/\D/g,'');return check(f.ph,d.length>=9&&d.length<=15)}
+  f.nm.addEventListener('input',function(){if(f.nm.getAttribute('aria-invalid')==='true')nameOk()});
+  f.ph.addEventListener('input',function(){if(f.ph.getAttribute('aria-invalid')==='true')phoneOk()});
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
+    if(!who)return;
+    var n=nameOk(),p=phoneOk();
+    if(!n||!p){track('form_error');(n?f.ph:f.nm).focus();return}
     if(f.url.value||Date.now()-t0<2500){done();return}
-    var who=f.querySelector('[name=who]:checked');
     e.hidden=true;b.disabled=true;b.textContent='שולח...';
     if(!ready){fail();return}
     emailjs.send('service_8uec7sf','template_cnpfbkh',{name:f.nm.value.trim(),email:'servichatbot@gmail.com',reply_to:'servichatbot@gmail.com',
-      message:'מודעת פייסבוק/אינסטגרם\nטלפון: '+f.ph.value.trim()+'\nמי: '+who.value
+      message:'מודעת פייסבוק/אינסטגרם\nטלפון: '+f.ph.value.trim()+'\nמי: '+who.who
     }).then(function(){
       // Meta learns only from people who actually have a business
-      if(window.fbq&&who.dataset.ok){fbq('track','Lead');fbq('track','CompleteRegistration')}
+      if(window.fbq&&who.ok){fbq('track','Lead');fbq('track','CompleteRegistration')}
       track('form_sent');
       done();
     }).catch(function(x){console.error('EmailJS',x);fail()});
